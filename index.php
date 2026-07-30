@@ -35,6 +35,10 @@ $persona3->setEdad(28);
 </head>
 <body>
 
+    <p style="color:blue;"><strong>Prueba con echo de getNombre():</strong> 
+        <?php echo $persona1->getNombre(); ?>
+    </p>
+
 <h1>Listado de las 3 Personas</h1>
 
 <h3>Datos Persona 1</h3>
