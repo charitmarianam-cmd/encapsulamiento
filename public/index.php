@@ -1,7 +1,6 @@
 <?php
 
-require_once '../clases/persona.php';
-
+require_once '../models/persona.php';
 
 $persona1 = new Persona(
     "Mariana",
@@ -33,8 +32,6 @@ $persona2->setCorreo("kevinm@email.com");
 $persona3->setEdad(28);
 
 
-// Descomenta estas líneas cuando quieras hacer las pruebas.
-
 // $persona1->setEdad(-5);
 // $persona2->setEdad(200);
 // $persona3->setNombre("");
@@ -58,6 +55,7 @@ $persona3->setEdad(28);
     <h1>Listado de las 3 Personas</h1>
 
 
+    <!-- PERSONA 1 -->
 
     <h3>Datos de Persona 1</h3>
 
@@ -90,6 +88,8 @@ $persona3->setEdad(28);
     <hr>
 
 
+    <!-- PERSONA 2 -->
+
     <h3>Datos de Persona 2</h3>
 
     <p>
@@ -121,6 +121,7 @@ $persona3->setEdad(28);
     <hr>
 
 
+    <!-- PERSONA 3 -->
 
     <h3>Datos de Persona 3</h3>
 
@@ -152,6 +153,8 @@ $persona3->setEdad(28);
 
     <hr>
 
+
+    <!-- PRUEBAS -->
 
     <h3>Pruebas de información incorrecta</h3>
 

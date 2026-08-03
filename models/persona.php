@@ -17,7 +17,9 @@ class Persona
         $this->setCorreo($correo);
     }
 
+    // =========================
     // GETTERS
+    // =========================
 
     public function getNombre()
     {
@@ -39,7 +41,9 @@ class Persona
         return $this->correo;
     }
 
+    // =========================
     // SETTERS
+    // =========================
 
     public function setNombre($nombre)
     {
@@ -61,7 +65,9 @@ class Persona
         $this->correo = $correo;
     }
 
-    // Método saludar
+    // =========================
+    // MÉTODO SALUDAR
+    // =========================
 
     public function saludar()
     {
