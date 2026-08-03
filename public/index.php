@@ -3,10 +3,6 @@
 require_once '../clases/persona.php';
 
 
-// ==========================================
-// 1. CREAR LAS 3 PERSONAS
-// ==========================================
-
 $persona1 = new Persona(
     "Mariana",
     "Martinez",
@@ -29,10 +25,6 @@ $persona3 = new Persona(
 );
 
 
-// ==========================================
-// 2. MODIFICAR INFORMACIÓN CON SETTERS
-// ==========================================
-
 $persona1->setNombre("Mariana");
 $persona1->setApellidos("Martinez");
 
@@ -40,10 +32,6 @@ $persona2->setCorreo("kevinm@email.com");
 
 $persona3->setEdad(28);
 
-
-// ==========================================
-// 3. PRUEBAS DE INFORMACIÓN INCORRECTA
-// ==========================================
 
 // Descomenta estas líneas cuando quieras hacer las pruebas.
 
