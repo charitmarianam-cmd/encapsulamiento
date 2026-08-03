@@ -2,13 +2,13 @@
 
 class Persona
 {
-    // Atributos privados
+
     private $nombre;
     private $apellidos;
     private $edad;
     private $correo;
 
-    // Constructor
+
     public function __construct($nombre, $apellidos, $edad, $correo)
     {
         $this->setNombre($nombre);
@@ -17,9 +17,6 @@ class Persona
         $this->setCorreo($correo);
     }
 
-    // =========================
-    // GETTERS
-    // =========================
 
     public function getNombre()
     {
@@ -41,40 +38,70 @@ class Persona
         return $this->correo;
     }
 
-    // =========================
-    // SETTERS
-    // =========================
 
     public function setNombre($nombre)
     {
-        $this->nombre = $nombre;
+        if (is_string($nombre) && trim($nombre) !== "") {
+
+            $this->nombre = trim($nombre);
+            return true;
+
+        }
+
+        return false;
     }
+
 
     public function setApellidos($apellidos)
     {
-        $this->apellidos = $apellidos;
+        if (
+            is_string($apellidos) &&
+            trim($apellidos) !== "" &&
+            preg_match("/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/", $apellidos)
+        ) {
+
+            $this->apellidos = trim($apellidos);
+            return true;
+
+        }
+
+        return false;
     }
+
 
     public function setEdad($edad)
     {
-        $this->edad = $edad;
+        if (is_numeric($edad) && $edad >= 0 && $edad <= 120) {
+
+            $this->edad = $edad;
+            return true;
+
+        }
+
+        return false;
     }
+
 
     public function setCorreo($correo)
     {
-        $this->correo = $correo;
-    }
+        if (filter_var($correo, FILTER_VALIDATE_EMAIL)) {
 
-    // =========================
-    // MÉTODO SALUDAR
-    // =========================
+            $this->correo = $correo;
+            return true;
+
+        }
+
+        return false;
+    }
 
     public function saludar()
     {
-        return "Hola, me llamo " . $this->nombre .
-               " " . $this->apellidos .
-               ", tengo " . $this->edad .
-               " años y mi correo es " . $this->correo . ".";
+        return "Hola, me llamo " .
+            $this->nombre . " " .
+            $this->apellidos .
+            ", tengo " . $this->edad .
+            " años y mi correo es " .
+            $this->correo . ".";
     }
 }
 
